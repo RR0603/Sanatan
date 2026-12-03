@@ -23,7 +23,7 @@ Website first; Android and iOS follow.
 - [x] agent · Unit tests: panchang against published dates (Ugadi 2025, Diwali 2025, Holi 2026), Lahiri ayanamsa, sky frames vs Astronomy Engine, sensor maths (14 tests)
 - [x] agent · Browser smoke test on desktop and phone sizes: loads, draws, search, panchang, Western mode, Plus, time travel; no console errors
 - [ ] agent · Cross-check panchang for 30+ dates and 3 places against KundaliMCP (needs you to sign it in again)
-- [ ] agent · CI on GitHub Actions: tests, build, smoke on every push (workflow written; confirm it runs green)
+- [x] agent · CI on GitHub Actions: tests, build, smoke on every push (green on `claude/antariksh-v1`)
 - [ ] agent · Performance budget: 60 fps on a mid-range phone profile, first view under 2.5 s on 4G; measure with Lighthouse
 - [ ] agent · Accessibility pass (keyboard, screen reader labels, contrast, reduced motion)
 - [ ] me · Try Point and Camera on your iPhone and an Android phone and tell me what feels off
