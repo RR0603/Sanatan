@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const src = path.join(root, '..', 'node_modules', 'd3-celestial', 'data');
-const out = path.join(root, '..', 'public', 'data');
+const out = path.join(root, '..', 'src', 'generated');
 fs.mkdirSync(out, { recursive: true });
 const read = (f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8'));
 const r = (x, d = 3) => Math.round(x * 10 ** d) / 10 ** d;

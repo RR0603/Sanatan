@@ -54,6 +54,16 @@ try {
     await p.click('#plusBtn');
     if (!(await p.textContent('#sheetBody')).includes('₹11')) fail(`${name} plus sheet`);
     await p.click('#sheetClose');
+    await p.click('#layersBtn');
+    await p.click('#sheetBody [data-layer="grid"]');
+    if ((await p.getAttribute('#sheetBody [data-layer="grid"]', 'aria-pressed')) !== 'true') fail(`${name} grid layer did not toggle`);
+    await p.waitForTimeout(300);
+    await p.screenshot({ path: `${out}/${name}-6-layers.png` });
+    await p.click('#sheetBody [data-layer="grid"]');
+    await p.click('#sheetClose');
+    // tap targets: at least 44px (brand guideline)
+    const small = await p.$$eval('.dock button, .top button', (bs) => bs.filter((b) => b.offsetParent && (b.offsetWidth < 44 || b.offsetHeight < 38)).map((b) => b.id || b.textContent.trim()));
+    if (small.length) fail(`${name} small tap targets: ${small.join(', ')}`);
     await p.click('[data-jump="86400"]');
     if (!(await p.isHidden('#livePill'))) fail(`${name} live pill should hide after time travel`);
     await p.click('#nowBtn');

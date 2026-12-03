@@ -8,8 +8,8 @@ import { degPerPx, projectCam, projectEnu, viewMatrix, type View } from './camer
 
 export interface Hit { x: number; y: number; r: number; sel: NonNullable<Selection>; pri: number }
 
-const GOLD = '232,190,103';
-const PALE = '246,232,194';
+const GOLD = '201,168,76';
+const PALE = '245,236,218';
 const WEST = '150,190,255';
 const P = new Float64Array(2), Q = new Float64Array(2);
 
@@ -217,7 +217,7 @@ export class Renderer {
           const p = mul(ME, eclVec(k * NAK_SPAN + NAK_SPAN / 2 + ay, 7.5));
           if (!projectCam(v, p[0], p[1], p[2], P)) continue;
           const n = NAKSHATRAS[k];
-          if (this.label(P[0], P[1], n.name, '600 13px "Cinzel", serif', `rgba(${GOLD},0.9)`, n.dev, '13px "Tiro Devanagari Sanskrit", serif', 'center'))
+          if (this.label(P[0], P[1], n.name, '600 13px "Cinzel", serif', `rgba(${GOLD},0.9)`, n.dev, '13px "Noto Sans Devanagari", sans-serif', 'center'))
             this.hits.push({ x: P[0], y: P[1] + 4, r: 26, sel: { kind: 'nakshatra', id: n.id }, pri: 2 });
         }
       }
@@ -417,7 +417,7 @@ export class Renderer {
       this.hits.push({ x: P[0], y: P[1], r: Math.max(18, r + 8), sel: { kind: 'graha', id: g.id }, pri: 5 });
       if (labels) {
         const name = vedic ? meta.name : meta.west.replace('Ascending lunar node', 'North node').replace('Descending lunar node', 'South node');
-        this.label(P[0] + r + 6, P[1] + 4, name + (g.retro && g.id !== 'rahu' && g.id !== 'ketu' ? ' ℞' : ''), '600 14px "Cormorant Garamond", serif', meta.col, vedic ? meta.dev : undefined, '12px "Tiro Devanagari Sanskrit", serif', 'left', true);
+        this.label(P[0] + r + 6, P[1] + 4, name + (g.retro && g.id !== 'rahu' && g.id !== 'ketu' ? ' ℞' : ''), '600 14px "Cormorant Garamond", serif', meta.col, vedic ? meta.dev : undefined, '12px "Noto Sans Devanagari", sans-serif', 'left', true);
       }
     }
   }
@@ -508,11 +508,11 @@ export class Renderer {
       const main = az % 90 === 0;
       c.save();
       c.textAlign = 'center';
-      c.fillStyle = main ? '#ffcf6b' : `rgba(${GOLD},0.75)`;
+      c.fillStyle = main ? '#dcb450' : `rgba(${GOLD},0.75)`;
       c.font = `600 ${main ? 15 : 12}px "Cinzel", serif`;
       c.fillText(en, P[0], P[1] + (camera ? -10 : 22));
       if (vedic) {
-        c.font = `${main ? 14 : 12}px "Tiro Devanagari Sanskrit", serif`;
+        c.font = `${main ? 14 : 12}px "Noto Sans Devanagari", sans-serif`;
         c.fillStyle = `rgba(${PALE},0.75)`;
         c.fillText(`${dev} ${sa}`, P[0], P[1] + (camera ? -28 : 40));
       }
@@ -526,7 +526,7 @@ export class Renderer {
     if (!p) return;
     const c = this.ctx;
     c.save();
-    c.strokeStyle = '#ffcf6b';
+    c.strokeStyle = '#dcb450';
     c.lineWidth = 1.5;
     if (projectEnu(v, p, P) && P[0] > 0 && P[1] > 0 && P[0] < v.w && P[1] < v.h) {
       const r = 16;

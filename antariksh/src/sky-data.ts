@@ -19,9 +19,9 @@ export interface Sky {
 }
 
 export async function loadSky(): Promise<Sky> {
-  const res = await fetch(new URL('data/sky.json', document.baseURI));
-  if (!res.ok) throw new Error(`sky data ${res.status}`);
-  const d = await res.json();
+  // bundled into the page (single-file build); parsed from a string, which is faster than a JS literal
+  const { default: raw } = await import('./generated/sky.json?raw');
+  const d = JSON.parse(raw);
   const n = d.stars.length / 5;
   const sky: Sky = {
     n, hip: new Int32Array(n), ra: new Float32Array(n), dec: new Float32Array(n), vec: new Float64Array(n * 3),

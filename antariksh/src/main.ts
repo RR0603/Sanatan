@@ -1,10 +1,4 @@
-import '@fontsource/cinzel/500.css';
-import '@fontsource/cinzel/600.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/tiro-devanagari-sanskrit/400.css';
+import './fonts.css';
 import './styles.css';
 
 import * as A from 'astronomy-engine';
@@ -57,7 +51,6 @@ async function boot() {
   index = buildIndex(sky);
   resize();
   window.addEventListener('resize', resize);
-  buildLayers();
   wire();
   syncUi();
   const hash = decodeURIComponent(location.hash.slice(1));
@@ -187,22 +180,23 @@ function closeSheet() {
 }
 
 // ---------- layers & UI sync ----------
-const LAYER_LABELS: [keyof Layers, string, ViewMode | 'any'][] = [
-  ['nak', 'Nakshatra', 'vedic'], ['rashi', 'Rashi', 'any'], ['asterisms', 'Taras', 'vedic'], ['constellations', 'Constellations', 'western'], ['graha', 'Graha', 'any'],
-  ['mw', 'Akasha Ganga', 'any'], ['dik', 'Dik', 'any'], ['ground', 'Bhumi', 'any'], ['atm', 'Daylight', 'any'], ['labels', 'Labels', 'any'], ['grid', 'Grid', 'any'], ['night', 'Night red', 'any'],
+const LAYER_LABELS: [keyof Layers, string, string, ViewMode | 'any'][] = [
+  ['nak', 'Nakshatra', 'The 27 lunar mansions', 'vedic'], ['rashi', 'Rashi', 'The 12 signs on the ecliptic', 'any'],
+  ['asterisms', 'Taras', 'Nakshatra star patterns, Saptarishi', 'vedic'], ['constellations', 'Constellations', 'The 88 Western figures', 'western'],
+  ['graha', 'Graha', 'Sun, Moon, planets, Rahu, Ketu', 'any'], ['mw', 'Akasha Ganga', 'The Milky Way', 'any'],
+  ['dik', 'Dik', 'The eight directions', 'any'], ['ground', 'Bhumi', 'The ground and horizon', 'any'],
+  ['atm', 'Daylight', 'Sky brightens with the Sun', 'any'], ['labels', 'Labels', 'Names in the sky', 'any'],
+  ['grid', 'Grid', 'Altitude and azimuth lines', 'any'], ['night', 'Night red', 'Keeps your night vision', 'any'],
 ];
-function buildLayers() {
-  $('layers').innerHTML = LAYER_LABELS.map(([k, t]) => `<button class="chip" data-layer="${k}">${t}</button>`).join('');
+const visibleLayer = (m: ViewMode | 'any') => m === 'any' || st.mode === 'both' || m === st.mode;
+function layersHtml() {
+  return `<header class="sh-head"><p class="kind">Show in the sky</p><h2>Layers <span class="dev">स्तर</span></h2></header><div class="lgrid">${LAYER_LABELS.filter((l) => visibleLayer(l[3]))
+    .map(([k, t, d]) => `<button data-layer="${k}" aria-pressed="${st.L[k]}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
 }
 function syncUi() {
   $('placeName').textContent = st.place.name;
   document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === st.mode)));
-  document.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((b) => {
-    const k = b.dataset.layer as keyof Layers;
-    b.setAttribute('aria-pressed', String(st.L[k]));
-    const cfg = LAYER_LABELS.find((x) => x[0] === k)!;
-    b.hidden = cfg[2] !== 'any' && st.mode !== 'both' && cfg[2] !== st.mode;
-  });
+  if (sheetKind === 'layers' && !sheet.hidden) sheetBody.innerHTML = layersHtml();
   document.body.classList.toggle('night', st.L.night);
   $('sensorBtn').setAttribute('aria-pressed', String(st.sensor));
   $('cameraBtn').setAttribute('aria-pressed', String(st.camera));
@@ -353,13 +347,7 @@ function wire() {
   $('cameraBtn').addEventListener('click', () => setCamera(!st.camera));
   $<HTMLInputElement>('camFov').addEventListener('input', (e) => { st.cameraFov = +(e.target as HTMLInputElement).value; save(); dirty = true; });
   document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.mode as ViewMode; save(); dirty = true; syncUi(); if (st.sel) select(st.sel); }));
-  $('layers').addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-layer]');
-    if (!b) return;
-    const k = b.dataset.layer as keyof Layers;
-    st.L[k] = !st.L[k];
-    save(); dirty = true; syncUi();
-  });
+  $('layersBtn').addEventListener('click', () => openSheet('layers', layersHtml()));
   document.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach((b) => b.addEventListener('click', () => setTime(st.t + +b.dataset.jump! * 1000)));
   $('nowBtn').addEventListener('click', () => setTime(Date.now(), true));
   $('clock').parentElement!.addEventListener('dblclick', () => openSheet('time', timeHtml(st)));
@@ -374,6 +362,13 @@ function wire() {
   // sheet actions (delegated)
   sheetBody.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
+    const lb = t.closest<HTMLButtonElement>('[data-layer]');
+    if (lb) {
+      const k = lb.dataset.layer as keyof Layers;
+      st.L[k] = !st.L[k];
+      save(); dirty = true; syncUi();
+      return;
+    }
     const pl = t.closest<HTMLButtonElement>('[data-place]');
     if (pl) { setPlace(PLACES[+pl.dataset.place!]); closeSheet(); return; }
     if (t.closest('#geoBtn')) { locate(); return; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Antariksh · Living Sanatan sky map</title>
 <meta name="description" content="Antariksh by Living Sanatan: point your phone at the sky and see the nakshatras, rashis and grahas above you right now, with the Western constellations alongside.">
-<meta name="theme-color" content="#08070d">
+<meta name="theme-color" content="#050402">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,12 +72,12 @@
       </div>
     </div>
     <div class="row actions">
-      <button class="act glass" id="sensorBtn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="2"/><path d="M10 6l3-3M10 6L7 3"/></svg>Point</button>
-      <button class="act glass" id="cameraBtn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z"/><circle cx="10" cy="11" r="3"/></svg>Camera</button>
-      <button class="act glass" id="panBtn">Panchang</button>
-      <button class="act glass plus" id="plusBtn">Plus <em>₹11</em></button>
+      <button class="act glass" id="sensorBtn" aria-pressed="false" aria-label="Point: follow your phone"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="2"/><path d="M10 6l3-3M10 6L7 3"/></svg><span>Point</span></button>
+      <button class="act glass" id="cameraBtn" aria-pressed="false" aria-label="Camera: sky over your camera"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z"/><circle cx="10" cy="11" r="3"/></svg><span>Camera</span></button>
+      <button class="act glass" id="layersBtn" aria-label="Sky layers"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 4-7 4-7-4z"/><path d="M3 11l7 4 7-4"/></svg><span>Layers</span></button>
+      <button class="act glass" id="panBtn" aria-label="Panchang"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.3 4.3l1.8 1.8M13.9 13.9l1.8 1.8M4.3 15.7l1.8-1.8M13.9 6.1l1.8-1.8"/></svg><span>Panchang</span></button>
+      <button class="act glass plusbtn" id="plusBtn" aria-label="Antariksh Plus, 11 rupees, coming soon"><b aria-hidden="true">₹</b><span>Plus <em>₹11</em></span></button>
     </div>
-    <div class="row layers" id="layers" role="group" aria-label="Sky layers"></div>
   </nav>
 
   <section class="sheet glass" id="sheet" hidden aria-live="polite">
