@@ -1,5 +1,5 @@
 // Antariksh offline cache: same-origin GET requests, stale-while-revalidate.
-const CACHE = 'antariksh-v1';
+const CACHE = 'antariksh-v0.1.1';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/icon-192.png'])).then(() => self.skipWaiting()));
 });

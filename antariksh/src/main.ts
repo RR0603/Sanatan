@@ -14,7 +14,7 @@ import { changed, save, state as st, type Layers, type ViewMode } from './state'
 import { aboutHtml, esc, fmtTime, panchangHtml, placesHtml, plusHtml, selectionHtml, timeHtml } from './ui/info';
 import { buildIndex, search, type Entry } from './ui/search';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('sky');
 const video = $<HTMLVideoElement>('cam');
