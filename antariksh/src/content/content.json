@@ -1,0 +1,1397 @@
+{
+ "nakshatras": [
+  {
+   "id": "ashvini",
+   "name": "Ashvini",
+   "dev": "अश्विनी",
+   "deity": "The Ashvins, twin physicians of the gods",
+   "symbol": "Horse’s head",
+   "lord": "Ketu",
+   "text": "Of the horse. The twin healers who arrive with the dawn.",
+   "stars": "β and γ Arietis",
+   "asterism": {
+    "s": [
+     8903,
+     8832,
+     9884
+    ],
+    "l": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "bharani",
+   "name": "Bharani",
+   "dev": "भरणी",
+   "deity": "Yama, lord of dharma and death",
+   "symbol": "Yoni, the womb",
+   "lord": "Shukra",
+   "text": "The bearer. What carries a life in, and carries it out.",
+   "stars": "35, 39, 41 Arietis",
+   "asterism": {
+    "s": [
+     13209,
+     13061,
+     12719
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "krittika",
+   "name": "Krittika",
+   "dev": "कृत्तिका",
+   "deity": "Agni",
+   "symbol": "Razor, flame",
+   "lord": "Surya",
+   "text": "The cutters. The six mothers who nursed Kartikeya.",
+   "stars": "The Pleiades",
+   "asterism": {
+    "s": [
+     17702,
+     17847,
+     17499,
+     17573,
+     17608,
+     17531,
+     17489
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "rohini",
+   "name": "Rohini",
+   "dev": "रोहिणी",
+   "deity": "Prajapati",
+   "symbol": "Ox cart, chariot",
+   "lord": "Chandra",
+   "text": "The red one. The Moon’s favourite of his 27 wives.",
+   "stars": "Aldebaran and the Hyades",
+   "asterism": {
+    "s": [
+     21421,
+     20894,
+     20205,
+     20455,
+     20889
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "mrigashira",
+   "name": "Mrigashira",
+   "dev": "मृगशिरा",
+   "deity": "Soma",
+   "symbol": "Deer’s head",
+   "lord": "Mangala",
+   "text": "The deer’s head. The mind that keeps searching.",
+   "stars": "λ, φ¹, φ² Orionis",
+   "asterism": {
+    "s": [
+     26207,
+     26176,
+     26366
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "ardra",
+   "name": "Ardra",
+   "dev": "आर्द्रा",
+   "deity": "Rudra",
+   "symbol": "Teardrop",
+   "lord": "Rahu",
+   "text": "The moist one. The storm, and the tears after it.",
+   "stars": "Betelgeuse",
+   "asterism": {
+    "s": [
+     27989
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "punarvasu",
+   "name": "Punarvasu",
+   "dev": "पुनर्वसु",
+   "deity": "Aditi, mother of the gods",
+   "symbol": "Quiver of arrows",
+   "lord": "Guru",
+   "text": "Return of the light. Good again.",
+   "stars": "Pollux and Castor",
+   "asterism": {
+    "s": [
+     37826,
+     36850
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "pushya",
+   "name": "Pushya",
+   "dev": "पुष्य",
+   "deity": "Brihaspati",
+   "symbol": "Cow’s udder, lotus",
+   "lord": "Shani",
+   "text": "The nourisher. Held the most auspicious of the 27.",
+   "stars": "γ, δ, θ Cancri",
+   "asterism": {
+    "s": [
+     42911,
+     42806,
+     41822
+    ],
+    "l": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "ashlesha",
+   "name": "Ashlesha",
+   "dev": "आश्लेषा",
+   "deity": "The Nagas",
+   "symbol": "Coiled serpent",
+   "lord": "Budha",
+   "text": "The embrace. Kundalini’s coil, and its grip.",
+   "stars": "Head of Hydra",
+   "asterism": {
+    "s": [
+     43109,
+     42313,
+     42402,
+     42799,
+     43813,
+     43234
+    ],
+    "l": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "magha",
+   "name": "Magha",
+   "dev": "मघा",
+   "deity": "The Pitris, the ancestors",
+   "symbol": "Royal throne",
+   "lord": "Ketu",
+   "text": "The mighty. The seat of lineage.",
+   "stars": "Regulus and the Sickle of Leo",
+   "asterism": {
+    "s": [
+     49669,
+     49583,
+     50583,
+     50335,
+     48455,
+     47908
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "purvaphalguni",
+   "name": "Purva Phalguni",
+   "dev": "पूर्वाफाल्गुनी",
+   "deity": "Bhaga, giver of delight",
+   "symbol": "Front legs of a bed",
+   "lord": "Shukra",
+   "text": "The former reddish one. Rest and pleasure.",
+   "stars": "δ and θ Leonis",
+   "asterism": {
+    "s": [
+     54872,
+     54879
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "uttaraphalguni",
+   "name": "Uttara Phalguni",
+   "dev": "उत्तराफाल्गुनी",
+   "deity": "Aryaman, keeper of vows",
+   "symbol": "Back legs of a bed",
+   "lord": "Surya",
+   "text": "The latter reddish one. Union and its promises.",
+   "stars": "Denebola and 93 Leonis",
+   "asterism": {
+    "s": [
+     57632,
+     57565
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "hasta",
+   "name": "Hasta",
+   "dev": "हस्त",
+   "deity": "Savitr, the impeller of the Gayatri",
+   "symbol": "Open hand",
+   "lord": "Chandra",
+   "text": "The hand. Skill, craft, the grasp of things.",
+   "stars": "Corvus",
+   "asterism": {
+    "s": [
+     60965,
+     59803,
+     59316,
+     61359,
+     59199
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "chitra",
+   "name": "Chitra",
+   "dev": "चित्रा",
+   "deity": "Tvashtr, the divine artisan",
+   "symbol": "Bright jewel",
+   "lord": "Mangala",
+   "text": "The brilliant. Lahiri ayanamsa anchors Spica near 180°.",
+   "stars": "Spica",
+   "asterism": {
+    "s": [
+     65474
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "swati",
+   "name": "Swati",
+   "dev": "स्वाति",
+   "deity": "Vayu",
+   "symbol": "Young shoot swaying in the wind",
+   "lord": "Rahu",
+   "text": "The independent one. Bends and does not break.",
+   "stars": "Arcturus",
+   "asterism": {
+    "s": [
+     69673
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "vishakha",
+   "name": "Vishakha",
+   "dev": "विशाखा",
+   "deity": "Indra and Agni",
+   "symbol": "Triumphal arch",
+   "lord": "Guru",
+   "text": "Forked, two-branched. A goal pursued single-mindedly.",
+   "stars": "α², β, γ, ι Librae",
+   "asterism": {
+    "s": [
+     72622,
+     74785,
+     76333,
+     74392
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "anuradha",
+   "name": "Anuradha",
+   "dev": "अनुराधा",
+   "deity": "Mitra, the friend",
+   "symbol": "Lotus",
+   "lord": "Shani",
+   "text": "Following Radha. Devotion and friendship.",
+   "stars": "β, δ, π Scorpii",
+   "asterism": {
+    "s": [
+     78401,
+     78820,
+     78265
+    ],
+    "l": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "jyeshtha",
+   "name": "Jyeshtha",
+   "dev": "ज्येष्ठा",
+   "deity": "Indra",
+   "symbol": "Circular amulet, umbrella",
+   "lord": "Budha",
+   "text": "The eldest. Seniority and its burden.",
+   "stars": "Antares with σ and τ Scorpii",
+   "asterism": {
+    "s": [
+     80763,
+     80112,
+     81266
+    ],
+    "l": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "mula",
+   "name": "Mula",
+   "dev": "मूल",
+   "deity": "Nirriti",
+   "symbol": "Bunch of roots tied together",
+   "lord": "Ketu",
+   "text": "The root. The galactic centre lies within this sector.",
+   "stars": "Tail and sting of Scorpius",
+   "asterism": {
+    "s": [
+     85927,
+     85696,
+     86670,
+     87073,
+     86228,
+     84143,
+     82729,
+     82514,
+     82396
+    ],
+    "l": [
+     [
+      8,
+      7
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "purvaashadha",
+   "name": "Purva Ashadha",
+   "dev": "पूर्वाषाढा",
+   "deity": "Apas, the waters",
+   "symbol": "Winnowing fan",
+   "lord": "Shukra",
+   "text": "The former invincible one.",
+   "stars": "δ and ε Sagittarii",
+   "asterism": {
+    "s": [
+     89931,
+     90185
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "uttaraashadha",
+   "name": "Uttara Ashadha",
+   "dev": "उत्तराषाढा",
+   "deity": "The Vishvedevas",
+   "symbol": "Elephant tusk",
+   "lord": "Surya",
+   "text": "The latter invincible one. Victory that lasts.",
+   "stars": "σ and ζ Sagittarii",
+   "asterism": {
+    "s": [
+     92855,
+     93506
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "shravana",
+   "name": "Shravana",
+   "dev": "श्रवण",
+   "deity": "Vishnu",
+   "symbol": "Ear, three footprints",
+   "lord": "Chandra",
+   "text": "Hearing. The listening through which the Veda was received.",
+   "stars": "Altair with β and γ Aquilae",
+   "asterism": {
+    "s": [
+     97649,
+     98036,
+     97278
+    ],
+    "l": [
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "dhanishtha",
+   "name": "Dhanishtha",
+   "dev": "धनिष्ठा",
+   "deity": "The eight Vasus",
+   "symbol": "Drum (mridanga)",
+   "lord": "Mangala",
+   "text": "The most wealthy. Rhythm and abundance.",
+   "stars": "Delphinus",
+   "asterism": {
+    "s": [
+     101769,
+     101958,
+     102532,
+     102281,
+     101421
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "shatabhisha",
+   "name": "Shatabhisha",
+   "dev": "शतभिषा",
+   "deity": "Varuna",
+   "symbol": "Empty circle",
+   "lord": "Rahu",
+   "text": "A hundred healers.",
+   "stars": "λ Aquarii and its field",
+   "asterism": {
+    "s": [
+     112961
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "purvabhadrapada",
+   "name": "Purva Bhadrapada",
+   "dev": "पूर्वभाद्रपदा",
+   "deity": "Aja Ekapada, the one-footed goat",
+   "symbol": "Front of a funeral cot",
+   "lord": "Guru",
+   "text": "The former blessed feet. Fire of transformation.",
+   "stars": "Markab and Scheat",
+   "asterism": {
+    "s": [
+     113963,
+     113881
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "uttarabhadrapada",
+   "name": "Uttara Bhadrapada",
+   "dev": "उत्तरभाद्रपदा",
+   "deity": "Ahir Budhnya, serpent of the deep",
+   "symbol": "Back of a funeral cot",
+   "lord": "Shani",
+   "text": "The latter blessed feet. Depth and stillness.",
+   "stars": "Algenib and Alpheratz",
+   "asterism": {
+    "s": [
+     1067,
+     677
+    ],
+    "l": [
+     [
+      0,
+      1
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "revati",
+   "name": "Revati",
+   "dev": "रेवती",
+   "deity": "Pushan, guardian of journeys",
+   "symbol": "Fish, drum",
+   "lord": "Budha",
+   "text": "The wealthy. The last mansion, where the circle closes.",
+   "stars": "ζ Piscium",
+   "asterism": {
+    "s": [
+     5737
+    ],
+    "l": [],
+    "y": 0
+   }
+  }
+ ],
+ "special": [
+  {
+   "id": "abhijit",
+   "name": "Abhijit",
+   "dev": "अभिजित्",
+   "kind": "The 28th nakshatra",
+   "text": "The victorious. Listed as a 28th lunar mansion in the Atharvaveda and Taittiriya Brahmana, and dropped when the circle settled at 27 equal parts. Its yogatara is Vega, far north of the ecliptic.",
+   "facts": [
+    [
+     "Deity",
+     "Brahma"
+    ],
+    [
+     "Star",
+     "Vega (α Lyr)"
+    ]
+   ],
+   "q": "Abhijit",
+   "asterism": {
+    "s": [
+     91262,
+     91926,
+     91971
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "y": 0
+   }
+  },
+  {
+   "id": "saptarishi",
+   "name": "Saptarishi",
+   "dev": "सप्तर्षि",
+   "kind": "The seven seers",
+   "text": "The seven rishis of this Manvantara circle the pole every night. From the handle inward: Marichi, Vasishtha, Angiras, Atri, Pulastya, Pulaha, Kratu. The two front stars, Pulaha and Kratu, point toward Dhruva.",
+   "facts": [
+    [
+     "Western",
+     "Big Dipper, Ursa Major"
+    ],
+    [
+     "Faithful star",
+     "Arundhati beside Vasishtha"
+    ]
+   ],
+   "q": "Saptarishi",
+   "labels": [
+    "Marichi",
+    "Vasishtha",
+    "Angiras",
+    "Atri",
+    "Pulastya",
+    "Pulaha",
+    "Kratu"
+   ],
+   "asterism": {
+    "s": [
+     67301,
+     65378,
+     62956,
+     59774,
+     58001,
+     53910,
+     54061
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    "y": 1
+   }
+  },
+  {
+   "id": "arundhati",
+   "name": "Arundhati",
+   "dev": "अरुन्धती",
+   "kind": "Wife of Vasishtha",
+   "text": "The faint companion beside Vasishtha. At a Vedic wedding the couple is shown Dhruva and Arundhati, the steady and the faithful. Seeing her apart from Mizar was an old test of good eyesight.",
+   "facts": [
+    [
+     "Star",
+     "Alcor (80 UMa)"
+    ]
+   ],
+   "q": "Arundhati",
+   "asterism": {
+    "s": [
+     65477
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "dhruva",
+   "name": "Dhruva",
+   "dev": "ध्रुव",
+   "kind": "The fixed star",
+   "text": "The boy whose tapasya won him the one seat in the sky that does not move. Everything else turns around him. His height above the horizon equals your latitude.",
+   "facts": [
+    [
+     "Star",
+     "Polaris (α UMi)"
+    ]
+   ],
+   "q": "Dhruva",
+   "asterism": {
+    "s": [
+     11767
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "agastya",
+   "name": "Agastya",
+   "dev": "अगस्त्य",
+   "kind": "The southern sage",
+   "text": "The rishi who carried the Vedic fire south across the Vindhyas. Canopus, second-brightest star of the night, rides low over the southern horizon from India. Its dawn rising was linked with the settling of the monsoon waters.",
+   "facts": [
+    [
+     "Star",
+     "Canopus (α Car)"
+    ]
+   ],
+   "q": "Agastya",
+   "asterism": {
+    "s": [
+     30438
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "lubdhaka",
+   "name": "Lubdhaka",
+   "dev": "लुब्धक",
+   "kind": "The hunter",
+   "text": "Also Mrigavyadha, the deer-slayer. The brightest star in the sky, aiming at Mriga, the deer that Orion forms in the Indian sky.",
+   "facts": [
+    [
+     "Star",
+     "Sirius (α CMa)"
+    ]
+   ],
+   "q": "Lubdhaka",
+   "asterism": {
+    "s": [
+     32349
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "brahmahridaya",
+   "name": "Brahmahridaya",
+   "dev": "ब्रह्महृदय",
+   "kind": "Heart of Brahma",
+   "text": "The heart of Brahma, a bright gold star high in winter evenings above Rohini and Mrigashira.",
+   "facts": [
+    [
+     "Star",
+     "Capella (α Aur)"
+    ]
+   ],
+   "q": "Brahmahridaya",
+   "asterism": {
+    "s": [
+     24608
+    ],
+    "l": [],
+    "y": 0
+   }
+  },
+  {
+   "id": "ishu",
+   "name": "Ishu Trikanda",
+   "dev": "इषु त्रिकाण्ड",
+   "kind": "Rudra’s arrow",
+   "text": "The three-jointed arrow. In the Aitareya Brahmana, Rudra shoots Prajapati, who had taken the form of a deer. The arrow sits in the deer’s body, between Mrigashira and Ardra.",
+   "facts": [
+    [
+     "Western",
+     "Orion’s Belt"
+    ]
+   ],
+   "q": "Rudra",
+   "asterism": {
+    "s": [
+     25930,
+     26311,
+     26727
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "y": 1
+   }
+  },
+  {
+   "id": "trishanku",
+   "name": "Trishanku",
+   "dev": "त्रिशङ्कु",
+   "kind": "The suspended king",
+   "text": "The king Vishvamitra raised bodily toward heaven, held upside down in a sky made for him alone. Commonly identified with the Southern Cross, visible low in the south from southern India.",
+   "facts": [
+    [
+     "Western",
+     "Crux"
+    ]
+   ],
+   "q": "Trishanku",
+   "asterism": {
+    "s": [
+     60718,
+     61084,
+     62434,
+     59747
+    ],
+    "l": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "y": 0
+   }
+  }
+ ],
+ "rashis": [
+  {
+   "id": "mesha",
+   "name": "Mesha",
+   "dev": "मेष",
+   "meaning": "Ram",
+   "lord": "Mangala",
+   "element": "Fire",
+   "start": 0
+  },
+  {
+   "id": "vrishabha",
+   "name": "Vrishabha",
+   "dev": "वृषभ",
+   "meaning": "Bull",
+   "lord": "Shukra",
+   "element": "Earth",
+   "start": 30
+  },
+  {
+   "id": "mithuna",
+   "name": "Mithuna",
+   "dev": "मिथुन",
+   "meaning": "Couple",
+   "lord": "Budha",
+   "element": "Air",
+   "start": 60
+  },
+  {
+   "id": "karka",
+   "name": "Karka",
+   "dev": "कर्क",
+   "meaning": "Crab",
+   "lord": "Chandra",
+   "element": "Water",
+   "start": 90
+  },
+  {
+   "id": "simha",
+   "name": "Simha",
+   "dev": "सिंह",
+   "meaning": "Lion",
+   "lord": "Surya",
+   "element": "Fire",
+   "start": 120
+  },
+  {
+   "id": "kanya",
+   "name": "Kanya",
+   "dev": "कन्या",
+   "meaning": "Maiden",
+   "lord": "Budha",
+   "element": "Earth",
+   "start": 150
+  },
+  {
+   "id": "tula",
+   "name": "Tula",
+   "dev": "तुला",
+   "meaning": "Balance",
+   "lord": "Shukra",
+   "element": "Air",
+   "start": 180
+  },
+  {
+   "id": "vrishchika",
+   "name": "Vrishchika",
+   "dev": "वृश्चिक",
+   "meaning": "Scorpion",
+   "lord": "Mangala",
+   "element": "Water",
+   "start": 210
+  },
+  {
+   "id": "dhanu",
+   "name": "Dhanu",
+   "dev": "धनु",
+   "meaning": "Bow",
+   "lord": "Guru",
+   "element": "Fire",
+   "start": 240
+  },
+  {
+   "id": "makara",
+   "name": "Makara",
+   "dev": "मकर",
+   "meaning": "Sea-creature",
+   "lord": "Shani",
+   "element": "Earth",
+   "start": 270
+  },
+  {
+   "id": "kumbha",
+   "name": "Kumbha",
+   "dev": "कुम्भ",
+   "meaning": "Water-pot",
+   "lord": "Shani",
+   "element": "Air",
+   "start": 300
+  },
+  {
+   "id": "meena",
+   "name": "Meena",
+   "dev": "मीन",
+   "meaning": "Fishes",
+   "lord": "Guru",
+   "element": "Water",
+   "start": 330
+  }
+ ],
+ "grahas": [
+  {
+   "id": "surya",
+   "body": "Sun",
+   "name": "Surya",
+   "dev": "सूर्य",
+   "west": "Sun",
+   "col": "#ffcf6b",
+   "text": "The soul and the witness-light. Every other graha is read by its distance from Surya."
+  },
+  {
+   "id": "chandra",
+   "body": "Moon",
+   "name": "Chandra",
+   "dev": "चन्द्र",
+   "west": "Moon",
+   "col": "#f4efe2",
+   "text": "The mind, which waxes and wanes. The Moon’s place among the 27 nakshatras sets the day’s nakshatra and, with Surya, the tithi."
+  },
+  {
+   "id": "mangala",
+   "body": "Mars",
+   "name": "Mangala",
+   "dev": "मङ्गल",
+   "west": "Mars",
+   "col": "#ff7a52",
+   "text": "Bhauma, son of Bhumi. Courage, heat and the will to act."
+  },
+  {
+   "id": "budha",
+   "body": "Mercury",
+   "name": "Budha",
+   "dev": "बुध",
+   "west": "Mercury",
+   "col": "#9fe0a2",
+   "text": "Son of Chandra. Intellect, speech and trade. Never strays more than 28° from Surya."
+  },
+  {
+   "id": "guru",
+   "body": "Jupiter",
+   "name": "Guru",
+   "dev": "बृहस्पति",
+   "west": "Jupiter",
+   "col": "#ffd98a",
+   "text": "Brihaspati, teacher of the devas. Takes about 12 years to walk the 12 rashis."
+  },
+  {
+   "id": "shukra",
+   "body": "Venus",
+   "name": "Shukra",
+   "dev": "शुक्र",
+   "west": "Venus",
+   "col": "#fff6ea",
+   "text": "Shukracharya, teacher of the asuras and keeper of the art of revival. The brightest point in the sky after the Sun and Moon."
+  },
+  {
+   "id": "shani",
+   "body": "Saturn",
+   "name": "Shani",
+   "dev": "शनि",
+   "west": "Saturn",
+   "col": "#c9b48a",
+   "text": "Shanaishchara, the slow walker, son of Surya and Chhaya. About 29½ years per circuit, roughly 2½ in each rashi."
+  },
+  {
+   "id": "rahu",
+   "body": null,
+   "name": "Rahu",
+   "dev": "राहु",
+   "west": "Ascending lunar node",
+   "col": "#a48fd0",
+   "text": "The head of the asura Svarbhanu. Not a body but a point, where the Moon’s path crosses the Sun’s going north. Eclipses happen near it."
+  },
+  {
+   "id": "ketu",
+   "body": null,
+   "name": "Ketu",
+   "dev": "केतु",
+   "west": "Descending lunar node",
+   "col": "#a48fd0",
+   "text": "The headless body of Svarbhanu, always opposite Rahu. Release, and what is left behind."
+  }
+ ],
+ "places": [
+  {
+   "name": "Delhi",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "note": "Indraprastha",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Ujjain",
+   "lat": 23.1793,
+   "lon": 75.7849,
+   "note": "The old prime meridian",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Varanasi",
+   "lat": 25.3176,
+   "lon": 82.9739,
+   "note": "Kashi",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Kurukshetra",
+   "lat": 29.9695,
+   "lon": 76.8783,
+   "note": "Dharmakshetra",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Ayodhya",
+   "lat": 26.7922,
+   "lon": 82.1998,
+   "note": "Saket",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Haridwar",
+   "lat": 29.9457,
+   "lon": 78.1642,
+   "note": "Gateway of Ganga",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Kedarnath",
+   "lat": 30.7346,
+   "lon": 79.0669,
+   "note": "Himalaya",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Puri",
+   "lat": 19.8135,
+   "lon": 85.8312,
+   "note": "Jagannath",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Dwarka",
+   "lat": 22.2442,
+   "lon": 68.9685,
+   "note": "Western shore",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Rameswaram",
+   "lat": 9.2876,
+   "lon": 79.3129,
+   "note": "Setu",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Kanyakumari",
+   "lat": 8.0883,
+   "lon": 77.5385,
+   "note": "Southern tip",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Mumbai",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "note": "",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Kolkata",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "note": "",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Chennai",
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "note": "",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Bengaluru",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "note": "",
+   "tz": "Asia/Kolkata"
+  },
+  {
+   "name": "Guwahati",
+   "lat": 26.1445,
+   "lon": 91.7362,
+   "note": "Kamakhya",
+   "tz": "Asia/Kolkata"
+  }
+ ]
+}

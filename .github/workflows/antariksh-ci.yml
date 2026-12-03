@@ -1,0 +1,36 @@
+name: Antariksh CI
+on:
+  push:
+    paths: ['antariksh/**', '.github/workflows/antariksh-ci.yml']
+  pull_request:
+    paths: ['antariksh/**', '.github/workflows/antariksh-ci.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: antariksh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: antariksh/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Browser smoke test
+        run: |
+          npm i -g playwright
+          npx playwright install --with-deps chromium
+          SHOTS=smoke-shots npm run smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: antariksh-build
+          path: |
+            antariksh/dist
+            antariksh/smoke-shots

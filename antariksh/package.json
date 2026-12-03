@@ -1,0 +1,32 @@
+{
+  "name": "antariksh",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Antariksh by Living Sanatan: a live Vedic and Western sky map you can point at the sky.",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "dev": "vite",
+    "build": "npm run data && tsc --noEmit && vite build && node scripts/csp.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "predev": "npm run data",
+    "pretest": "npm run data"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "d3-celestial": "^0.7.35",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
+    "astronomy-engine": "^2.1.19"
+  }
+}

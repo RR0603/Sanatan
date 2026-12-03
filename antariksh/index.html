@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Antariksh · Living Sanatan sky map</title>
+<meta name="description" content="Antariksh by Living Sanatan: point your phone at the sky and see the nakshatras, rashis and grahas above you right now, with the Western constellations alongside.">
+<meta name="theme-color" content="#050402">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Antariksh">
+<meta property="og:title" content="Antariksh · the Vedic sky, live">
+<meta property="og:description" content="Point your phone at the sky to see the nakshatras, rashis and grahas above you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+</head>
+<body>
+<div id="app">
+  <video id="cam" playsinline muted autoplay hidden></video>
+  <canvas id="sky" aria-label="Live map of the sky"></canvas>
+
+  <header class="top">
+    <a class="brand" href="https://www.livingsanatan.com/" aria-label="Living Sanatan home">
+      <span class="om" aria-hidden="true">ॐ</span>
+      <span class="wm"><b>LIVING SANATAN</b><i>Antariksh</i></span>
+    </a>
+    <div class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rohini, Shani, Saptarishi…" aria-label="Search the sky" aria-controls="results">
+      <div class="results glass" id="results" role="listbox" hidden></div>
+    </div>
+    <button class="pill glass" id="placeBtn" aria-label="Change place">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>
+      <span id="placeName">Delhi</span>
+    </button>
+    <button class="icon glass" id="aboutBtn" aria-label="About Antariksh">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4.3M8 4.8v.2"/></svg>
+    </button>
+  </header>
+
+  <div class="modes glass" role="radiogroup" aria-label="How to read the sky">
+    <button role="radio" data-mode="vedic">Vedic</button>
+    <button role="radio" data-mode="western">Western</button>
+    <button role="radio" data-mode="both">Both</button>
+  </div>
+
+  <button class="readout glass" id="readout" aria-label="Open panchang">
+    <span class="time"><span id="clock">—</span><span class="livepill" id="livePill">LIVE</span><span class="rate" id="rateTxt"></span></span>
+    <span class="pan" id="panLine">Computing the sky…</span>
+  </button>
+
+  <div class="ar glass" id="arBar" hidden>
+    <label>Match camera <input type="range" id="camFov" min="40" max="100" step="1"></label>
+  </div>
+
+  <nav class="dock" aria-label="Time, view and layers">
+    <div class="row">
+      <div class="timebar glass" role="group" aria-label="Time travel">
+        <button class="tb" data-jump="-86400" aria-label="Back one day">−1d</button>
+        <button class="tb" data-jump="-3600" aria-label="Back one hour">−1h</button>
+        <button class="tb now" id="nowBtn">Now</button>
+        <button class="tb" data-jump="3600" aria-label="Forward one hour">+1h</button>
+        <button class="tb" data-jump="86400" aria-label="Forward one day">+1d</button>
+        <button class="tb speed" id="speedBtn" aria-label="Change time speed">▶ 1×</button>
+      </div>
+    </div>
+    <div class="row actions">
+      <button class="act glass" id="sensorBtn" aria-pressed="false" aria-label="Point: follow your phone"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="2"/><path d="M10 6l3-3M10 6L7 3"/></svg><span>Point</span></button>
+      <button class="act glass" id="cameraBtn" aria-pressed="false" aria-label="Camera: sky over your camera"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3l1.5-2h5L14 6h3v10H3z"/><circle cx="10" cy="11" r="3"/></svg><span>Camera</span></button>
+      <button class="act glass" id="layersBtn" aria-label="Sky layers"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7 4-7 4-7-4z"/><path d="M3 11l7 4 7-4"/></svg><span>Layers</span></button>
+      <button class="act glass" id="panBtn" aria-label="Panchang"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.3 4.3l1.8 1.8M13.9 13.9l1.8 1.8M4.3 15.7l1.8-1.8M13.9 6.1l1.8-1.8"/></svg><span>Panchang</span></button>
+      <button class="act glass plusbtn" id="plusBtn" aria-label="Antariksh Plus, 11 rupees, coming soon"><b aria-hidden="true">₹</b><span>Plus <em>₹11</em></span></button>
+    </div>
+  </nav>
+
+  <section class="sheet glass" id="sheet" hidden aria-live="polite">
+    <button class="close" id="sheetClose" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </section>
+  <div id="toast" class="glass" role="status"></div>
+  <div id="night"></div>
+  <noscript><p class="noscript">Antariksh is a live map of the sky and needs JavaScript.</p></noscript>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
