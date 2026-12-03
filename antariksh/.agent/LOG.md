@@ -7,6 +7,8 @@
 - Stellarium-style object panel: RA/Dec (J2000 and of date), azimuth/altitude, rise · transit · set (with "next day"), distance, apparent size, angle from the Sun, B−V and temperature (`src/astro/details.ts`).
 - New checklist phase 1b (Stellarium-style experience, our own code and art) and 1c (separate repo).
 - Tried to create `RR0603/antariksh`: refused by GitHub (403), so it is NEEDS_YOU A.
+- v0.1.1 zip in Drive (`antariksh-v0.1.1-web.zip`, sha256 034c9ec7…).
+- Scheduled task "Antariksh agent run (every 2 hours)" created with Rahul's OK: runs at :46 past every second hour UTC (02:16, 04:16 … IST) in this session. Reports go out in the 08:16 and 20:16 IST runs.
 
 **Proof**
 - `npm test`: 6 files, 34 tests passed (Kundali: ayanamsa within 0.01°, sunrise/sunset within 2 min, every tithi/nakshatra/yoga/karana change within ±3 min, masa Adhika Jyeshtha, VS 2083, Shaka 1948; Sun transit within 1 min of Kundali's madhyahna; Polaris circumpolar; Canopus transits 8–10° up from Delhi).
