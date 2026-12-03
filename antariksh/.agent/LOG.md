@@ -1,5 +1,25 @@
 # Log (newest first, IST)
 
+## Run 2 · 4 Dec 2026, 01:10–01:40 IST (with Rahul)
+**Done**
+- Rahul's answers recorded (`NEEDS_YOU.md` → Answered). The uploaded `Antariksh.zip` is the `/nakshatra/` app the rebuild came from; nothing was missing.
+- KundaliMCP connected. New cross-check test (`tests/kundali.test.ts`, fixture with source) for Delhi 4 Dec 2026 and Mumbai 1 Jun 2026 (Adhika Jyeshtha). It caught a bug: the purnimanta month during an adhika masa. Fixed.
+- Stellarium-style object panel: RA/Dec (J2000 and of date), azimuth/altitude, rise · transit · set (with "next day"), distance, apparent size, angle from the Sun, B−V and temperature (`src/astro/details.ts`).
+- New checklist phase 1b (Stellarium-style experience, our own code and art) and 1c (separate repo).
+- Tried to create `RR0603/antariksh`: refused by GitHub (403), so it is NEEDS_YOU A.
+
+**Proof**
+- `npm test`: 6 files, 34 tests passed (Kundali: ayanamsa within 0.01°, sunrise/sunset within 2 min, every tithi/nakshatra/yoga/karana change within ±3 min, masa Adhika Jyeshtha, VS 2083, Shaka 1948; Sun transit within 1 min of Kundali's madhyahna; Polaris circumpolar; Canopus transits 8–10° up from Delhi).
+- `npm run build`: 686 KB single file. `npm run smoke`: passes on desktop and phone.
+
+**Next**
+1. Bottom bar and date/time picker as in Stellarium (1b).
+2. Deep links with place, time and view.
+3. 2–3 more Kundali days per run.
+
+**Risks**
+- None new. Launch still waits on the upload (NEEDS_YOU B).
+
 ## Run 1 · 4 Dec 2026, 00:20–00:55 IST · first run (with Rahul)
 **Done**
 - Explored: `RR0603/Sanatan` holds only the Living Sanatan Timeline (3 files, no Antariksh code, no tests or build). No Antariksh files or zip in Drive (rahul172sharma@gmail.com). The zip mentioned in the brief did not reach this session.

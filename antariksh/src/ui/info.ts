@@ -5,6 +5,7 @@ import { NAK_SPAN, VARAS, YOGAS, panchang, zoned } from '../astro/panchang';
 import { GRAHAS, NAKSHATRAS, PLACES, RASHIS, SPECIAL, ZODIAC_WEST, grahaById } from '../content';
 import type { Selection, State } from '../state';
 import { starName, type Sky } from '../sky-data';
+import { asStar, bodyDetails, bvToKelvin, fmtDeg, fmtRA, fmtSize, riseTransitSet } from '../astro/details';
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const dms = (deg: number) => { const d = Math.floor(deg), m = Math.floor((deg - d) * 60); return `${d}°${String(m).padStart(2, '0')}′`; };
@@ -17,8 +18,21 @@ const lsLink = (q: string) => `<p class="more"><a href="https://www.livingsanata
 const altLine = (v: [number, number, number]) => { const { az, alt } = azAlt(v); return alt >= 0 ? `${alt.toFixed(0)}° up, toward ${compass(az)} (${az.toFixed(0)}°)` : `Below the horizon (${alt.toFixed(0)}°)`; };
 export const sidPos = (sid: number) => `${RASHIS[Math.floor(sid / 30)].name} ${dms(sid % 30)} · ${NAKSHATRAS[Math.floor(sid / NAK_SPAN)].name} pada ${Math.floor((sid % NAK_SPAN) / (NAK_SPAN / 4)) + 1}`;
 
-export function selectionHtml(sel: NonNullable<Selection>, st: State, f: Frames, gr: GrahaPos[], sky: Sky): string {
+const astro = (rows: [string, string][]) => `<h3 class="sub">Astronomy</h3>` + facts(rows);
+const azAltRow = (v: [number, number, number]): [string, string] => { const { az, alt } = azAlt(v); return ['Azimuth · altitude', `${fmtDeg(az, false)} · ${fmtDeg(alt)}`]; };
+const rtsRow = (body: A.Body, f: Frames, st: State): [string, string] => {
   const tz = st.place.tz;
+  const r = riseTransitSet(body, f.obs, zoned(st.t, tz).midnight);
+  if (r.always === 'up') return ['Rise · transit · set', `Above the horizon all day · transit ${fmtTime(r.transit, tz)}`];
+  if (r.always === 'down') return ['Rise · transit · set', 'Below the horizon all day'];
+  const alt = r.transitAlt != null ? ` (${r.transitAlt.toFixed(0)}° up)` : '';
+  const mid = zoned(st.t, tz).midnight;
+  const t = (ms: number | null) => fmtTime(ms, tz) + (ms != null && ms - mid >= 86400000 ? ' (next day)' : '');
+  return ['Rise · transit · set', `${t(r.rise)} · ${t(r.transit)}${alt} · ${t(r.set)}`];
+};
+const fmtDist = (km: number, au: number) => km < 2e6 ? `${Math.round(km).toLocaleString('en-IN')} km` : `${au.toFixed(3)} AU (${(km / 1e6).toLocaleString('en-IN', { maximumFractionDigits: 0 })} million km)`;
+
+export function selectionHtml(sel: NonNullable<Selection>, st: State, f: Frames, gr: GrahaPos[], sky: Sky): string {
   const vedic = st.mode !== 'western';
   switch (sel.kind) {
     case 'nakshatra': {
@@ -68,13 +82,23 @@ export function selectionHtml(sel: NonNullable<Selection>, st: State, f: Frames,
       if (g.retro && g.id !== 'rahu' && g.id !== 'ketu') rows.push(['Motion', 'Vakri (retrograde) ℞']);
       if (g.mag != null) rows.push(['Brightness', `magnitude ${g.mag.toFixed(1)}`]);
       if (g.id === 'chandra' && g.illum != null) rows.push(['Phase', `${Math.round(g.illum * 100)}% lit · ${g.phase! < 180 ? 'waxing (Shukla)' : 'waning (Krishna)'}`]);
+      let extra = '';
       if (meta.body) {
         const body = meta.body as A.Body;
-        const t0 = A.MakeTime(new Date(zoned(st.t, tz).midnight));
-        const rise = A.SearchRiseSet(body, f.obs, 1, t0, 1), set = A.SearchRiseSet(body, f.obs, -1, t0, 1);
-        rows.push(['Rises · sets today', `${fmtTime(rise?.date.getTime() ?? null, tz)} · ${fmtTime(set?.date.getTime() ?? null, tz)}`]);
+        const d = bodyDetails(body, f);
+        const ar: [string, string][] = [
+          rtsRow(body, f, st),
+          ['RA · Dec (J2000)', `${fmtRA(d.raJ2000)} · ${fmtDeg(d.decJ2000)}`],
+          ['RA · Dec (of date)', `${fmtRA(d.raDate)} · ${fmtDeg(d.decDate)}`],
+          azAltRow(g.v),
+        ];
+        if (d.distKm != null && d.distAU != null) ar.push(['Distance', fmtDist(d.distKm, d.distAU)]);
+        if (d.size != null) ar.push(['Apparent size', fmtSize(d.size)]);
+        if (d.elongation != null) ar.push(['Angle from the Sun', `${d.elongation.toFixed(1)}°`]);
+        ar.push(['Western constellation', esc(A.Constellation(d.raJ2000, d.decJ2000).name)]);
+        extra = astro(ar);
       }
-      return head(vedic ? meta.name : meta.west, vedic ? meta.dev : meta.name, 'Graha') + `<p class="lead">${esc(meta.text)}</p>` + facts(rows) + lsLink(meta.name);
+      return head(vedic ? meta.name : meta.west, vedic ? meta.dev : meta.name, 'Graha') + `<p class="lead">${esc(meta.text)}</p>` + facts(rows) + extra + lsLink(meta.name);
     }
     case 'star': {
       const i = sky.index.get(sel.hip)!;
@@ -89,6 +113,11 @@ export function selectionHtml(sel: NonNullable<Selection>, st: State, f: Frames,
         ['Sidereal longitude', sidPos(sid)],
         ['Western constellation', esc(con.name)],
         ['In the sky now', altLine(mul(f.eqj, sky.vec, i * 3))],
+      ]) + astro([
+        rtsRow(asStar(ra / 15, dec), f, st),
+        ['RA · Dec (J2000)', `${fmtRA(ra / 15)} · ${fmtDeg(dec)}`],
+        azAltRow(mul(f.eqj, sky.vec, i * 3)),
+        ['Colour index (B−V)', `${sky.bv[i].toFixed(2)} · about ${bvToKelvin(sky.bv[i]).toLocaleString('en-IN')} K surface`],
         ['Catalogue', `Hipparcos ${sel.hip}`],
       ]);
     }
@@ -118,7 +147,7 @@ export function panchangHtml(st: State, gr: GrahaPos[]): string {
     ${cell('Nakshatra', n.name, `Pada ${p.pada} · lord ${n.lord}`, n.dev, p.nakFrac)}
     ${cell('Yoga', YOGAS[p.yoga], `${Math.round(p.yogaFrac * 100)}% elapsed`, '', p.yogaFrac)}
     ${cell('Karana', p.karana, 'Half of the tithi')}
-    ${cell('Masa', `${p.adhika ? 'Adhika ' : ''}${p.masa}`, `Amanta · ${p.masaPurnimanta} in the purnimanta reckoning`)}
+    ${cell('Masa', `${p.adhika ? 'Adhika ' : ''}${p.masa}`, `Amanta · ${p.adhika && p.masaPurnimanta === p.masa ? 'Adhika ' : ''}${p.masaPurnimanta} in the purnimanta reckoning`)}
     ${cell('Samvat', `Vikram ${p.vikram}`, `Shaka ${p.shaka}`)}
     ${cell('Sunrise · Sunset', `${fmtTime(p.sunrise, tz)} · ${fmtTime(p.sunset, tz)}`, `Moon ${fmtTime(p.moonrise, tz)} · ${fmtTime(p.moonset, tz)}`)}
     ${cell('Ayanamsa', dms(p.ayanamsa), 'Lahiri (Chitrapaksha)')}

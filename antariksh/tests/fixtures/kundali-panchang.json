@@ -1,0 +1,30 @@
+{
+  "source": "KundaliMCP panchang (Chitrangada engine vedaksha 11.0.0, Lahiri, upper limb with refraction), fetched 4 Dec 2026 IST by the agent. Times are the engine's limb change instants.",
+  "days": [
+    {
+      "place": "Delhi", "lat": 28.6139, "lon": 77.209, "tz": "Asia/Kolkata", "date": "2026-12-04",
+      "ayanamsa": 24.2357,
+      "sunrise": "2026-12-04T06:58:28+05:30", "sunset": "2026-12-04T17:23:55+05:30",
+      "vara_at_noon": 5,
+      "changes": [
+        { "kind": "tithi", "at": "2026-12-04T23:45:14+05:30", "from": 25, "to": 26, "names": "Krishna Ekadashi to Dvadashi" },
+        { "kind": "nakshatra", "at": "2026-12-04T10:23:03+05:30", "from": 12, "to": 13, "names": "Hasta to Chitra" },
+        { "kind": "yoga", "at": "2026-12-04T08:23:36+05:30", "from": 2, "to": 3, "names": "Ayushman to Saubhagya" },
+        { "kind": "karana", "at": "2026-12-04T11:21:09+05:30", "from": "Bava", "to": "Balava" }
+      ]
+    },
+    {
+      "place": "Mumbai", "lat": 19.076, "lon": 72.8777, "tz": "Asia/Kolkata", "date": "2026-06-01",
+      "ayanamsa": 24.2279,
+      "sunrise": "2026-06-01T06:00:15+05:30", "sunset": "2026-06-01T19:12:29+05:30",
+      "vara_at_noon": 1,
+      "masa_at_noon": { "amanta": "Jyeshtha", "purnimanta": "Jyeshtha", "adhika": true, "vikram": 2083, "shaka": 1948 },
+      "changes": [
+        { "kind": "tithi", "at": "2026-06-01T16:37:40+05:30", "from": 15, "to": 16, "names": "Krishna Pratipada to Dvitiya" },
+        { "kind": "nakshatra", "at": "2026-06-01T19:08:46+05:30", "from": 17, "to": 18, "names": "Jyeshtha to Mula" },
+        { "kind": "yoga", "at": "2026-06-01T06:19:14+05:30", "from": 20, "to": 21, "names": "Siddha to Sadhya" },
+        { "kind": "karana", "at": "2026-06-01T16:37:40+05:30", "from": "Kaulava", "to": "Taitila" }
+      ]
+    }
+  ]
+}

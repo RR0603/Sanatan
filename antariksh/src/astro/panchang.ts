@@ -112,7 +112,8 @@ export function panchang(ms: number, lat: number, lon: number, tz: string): Panc
     vara,
     ...rs,
     masa: MASAS[m.masaIndex], adhika: m.adhika, masaIndex: m.masaIndex,
-    masaPurnimanta: MASAS[tithi < 15 ? m.masaIndex : mod(m.masaIndex + 1, 12)],
+    // An adhika month is inserted whole (Shukla Pratipada to Amavasya) in both reckonings, so its Krishna paksha keeps the same name.
+    masaPurnimanta: MASAS[tithi < 15 || m.adhika ? m.masaIndex : mod(m.masaIndex + 1, 12)],
     vikram, shaka: vikram - 135,
   };
 }
